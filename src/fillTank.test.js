@@ -7,7 +7,7 @@ describe('fillTank', () => {
     expect(typeof fillTank).toBe('function');
   });
 
-  it('should fill the tank with the specified amount', () => {
+  it('should fill the tank and return undefined', () => {
     const customer = {
       money: 100,
       vehicle: {
@@ -18,8 +18,9 @@ describe('fillTank', () => {
     const fuelPrice = 2;
     const amount = 20;
 
-    fillTank(customer, fuelPrice, amount);
+    const result = fillTank(customer, fuelPrice, amount);
 
+    expect(result).toBeUndefined();
     expect(customer.vehicle.fuelRemains).toBe(30);
     expect(customer.money).toBe(60);
   });
@@ -117,11 +118,11 @@ describe('fillTank', () => {
       },
     };
     const fuelPrice = 1.555;
-    const amount = 10;
+    const amount = 3;
 
     fillTank(customer, fuelPrice, amount);
 
-    expect(customer.vehicle.fuelRemains).toBe(20);
-    expect(customer.money).toBe(84.45);
+    expect(customer.vehicle.fuelRemains).toBe(13);
+    expect(customer.money).toBe(95.33);
   });
 });
